@@ -273,6 +273,8 @@ Vivado 2021.1 is from Xilinx website
 | HDMI1_I2C_SCL |    J14     | HDMI DDC I2C SCL       |
 | HDMI1_I2C_SDA |    H14     | HDMI DDC I2C SDA       |
 |  HDMI1_HPDN   |    H15     | HDMI Hot-Plug Detect   |
+|  HDMI1_CEC    |     NC     | HDMI J5 Pin 13 (CEC, not connected)   |
+|  HDMI1_RES    |     NC     | HDMI J5 Pin 14 (RES/Utility, not connected) |
 
 ### ○LED
 
