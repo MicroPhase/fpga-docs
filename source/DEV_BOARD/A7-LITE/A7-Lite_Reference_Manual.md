@@ -170,6 +170,24 @@ Vivado 2021.1 is from Xilinx website
 
 ​	The RTL8211F chip supports 10/100/1000 M network transfer rate and communicates with he MAC layer of the Artix-7 through the RGMII interface. It supports MDI/MDX daptation, various speed adaptations, Master/Slave adaptation, and MDIO bus support for HY register management.
 
+| Signal Name | Pin Number |      Explain       |
+| :---------: | :--------: | :----------------: |
+|  ETH_TXD0   |    K16     | RGMII TX Data 0    |
+|  ETH_TXD1   |    L15     | RGMII TX Data 1    |
+|  ETH_TXD2   |    L13     | RGMII TX Data 2    |
+|  ETH_TXD3   |    M13     | RGMII TX Data 3    |
+|  ETH_TXCK   |    K17     | RGMII TX Clock     |
+|  ETH_TXCTL  |    N20     | RGMII TX Control   |
+|  ETH_RXD0   |    L14     | RGMII RX Data 0    |
+|  ETH_RXD1   |    M15     | RGMII RX Data 1    |
+|  ETH_RXD2   |    L16     | RGMII RX Data 2    |
+|  ETH_RXD3   |    M16     | RGMII RX Data 3    |
+|  ETH_RXCK   |    K18     | RGMII RX Clock     |
+|  ETH_RXCTL  |    K19     | RGMII RX Control   |
+|   ETH_MDC   |    M22     | MDIO Clock         |
+|  ETH_MDIO   |    M20     | MDIO Data          |
+|  ETH_nRST   |    N22     | PHY Reset (active low) |
+
 ### ○USB UART
 
 ​	A USB to UART chip, the CH340, is provided for user connection to the host PC.
@@ -191,6 +209,15 @@ Vivado 2021.1 is from Xilinx website
 | :------: | :-----------: | :-------: | :-----: |
 |    U2    | IS25L128FJBLE | 128M Byte |  ISSI   |
 
+| Signal Name | Pin Number |              Explain              |
+| :---------: | :--------: | :-------------------------------: |
+|  QSPI_CLK   |    L12     | Dedicated CCLK (use STARTUPE2)    |
+|   QSPI_CS   |    T19     | QSPI Chip Select                  |
+|  QSPI_DQ0   |    P22     | QSPI Data 0 (MOSI)                |
+|  QSPI_DQ1   |    R22     | QSPI Data 1 (MISO)                |
+|  QSPI_DQ2   |    P21     | QSPI Data 2 (WP#)                 |
+|  QSPI_DQ3   |    R21     | QSPI Data 3 (HOLD#)               |
+
 ### ○Clocks
 
 ​	A 50 MHz active crystal oscillator provides clocks for the system.
@@ -203,13 +230,51 @@ Vivado 2021.1 is from Xilinx website
 
 ​	A7 Lite provides a key (K3) which can be used as a 'reset' signal for designs running on FPGA.
 
+| Position | Signal Name | Pin Number |      Explain       |
+| :------: | :---------: | :--------: | :----------------: |
+|    K3    |    RESET    |    L18     | Reset (active low) |
+
 ### ○Micro SD
 
 ​	The board provide a Micro SD card interface to make user can access the SD card memory,BOOT programs for storing FPGA chips, Linux operating system kernels, file systems, and other user date files.
 
+| Signal Name | Pin Number |    Explain    |
+| :---------: | :--------: | :-----------: |
+|   SD_CLK    |     U7     | MicroSD Clock |
+|   SD_CMD    |    AA8     | MicroSD CMD   |
+|  SD_DATA0   |     W9     | MicroSD Data 0 |
+|  SD_DATA1   |     Y9     | MicroSD Data 1 |
+|  SD_DATA2   |     Y7     | MicroSD Data 2 |
+|  SD_DATA3   |     Y8     | MicroSD Data 3 |
+
+### ○EEPROM
+
+​	An onboard I2C EEPROM is provided for non-volatile configuration storage.
+
+| Signal Name    | Pin Number |    Explain     |
+| :------------: | :--------: | :------------: |
+| EEPROM_I2C_SCL |    J22     | EEPROM I2C SCL |
+| EEPROM_I2C_SDA |    H22     | EEPROM I2C SDA |
+
 ### ○HDMI
 
 ​	One HDMI video output interface can realize 1080P video image.
+
+|  Signal Name  | Pin Number |        Explain         |
+| :-----------: | :--------: | :--------------------: |
+|  HDMI1_CLK_P  |    L19     | HDMI TMDS Clock +      |
+|  HDMI1_CLK_N  |    L20     | HDMI TMDS Clock -      |
+|  HDMI1_D0_P   |    K21     | HDMI TMDS Data 0 +     |
+|  HDMI1_D0_N   |    K22     | HDMI TMDS Data 0 -     |
+|  HDMI1_D1_P   |    J20     | HDMI TMDS Data 1 +     |
+|  HDMI1_D1_N   |    J21     | HDMI TMDS Data 1 -     |
+|  HDMI1_D2_P   |    G17     | HDMI TMDS Data 2 +     |
+|  HDMI1_D2_N   |    G18     | HDMI TMDS Data 2 -     |
+| HDMI1_I2C_SCL |    J14     | HDMI DDC I2C SCL       |
+| HDMI1_I2C_SDA |    H14     | HDMI DDC I2C SDA       |
+|  HDMI1_HPDN   |    H15     | HDMI Hot-Plug Detect   |
+|  HDMI1_CEC    |     NC     | HDMI J5 Pin 13 (CEC, not connected)   |
+|  HDMI1_RES    |     NC     | HDMI J5 Pin 14 (RES/Utility, not connected) |
 
 ### ○LED
 
